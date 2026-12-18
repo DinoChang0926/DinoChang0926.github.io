@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>張濬驛 Dino Chang — 企業系統整合 × AI Agent 落地</title>
+<meta name="description" content="5 年以上企業系統整合與 .NET 後端經驗，專注把 AI Agent 導入開發與維運流程：MCP Server、Context 工程、多代理護欄、自動化 QA 與分層知識庫。">
+<style>
+  :root{--bg:#0f1419;--card:#171e26;--line:#26313d;--text:#e8eef4;--muted:#9db0c1;--accent:#4cc2ff;--accent2:#7ee0a3}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75}
+  .wrap{max-width:880px;margin:0 auto;padding:56px 24px 72px}
+  header{margin-bottom:40px}
+  .kicker{color:var(--accent);font-size:14px;letter-spacing:.18em;margin-bottom:12px}
+  h1{font-size:38px;line-height:1.3;margin-bottom:14px}
+  .tagline{font-size:19px;color:var(--muted);max-width:680px}
+  .tagline strong{color:var(--text)}
+  .links{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap}
+  .links a{color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:14px}
+  .links a:hover{border-color:var(--accent)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:36px 0}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .stat b{display:block;font-size:28px;color:var(--accent2)}
+  .stat span{font-size:13px;color:var(--muted)}
+  h2{font-size:22px;margin:44px 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  .case{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;margin-bottom:18px}
+  .case h3{font-size:19px;margin-bottom:6px}
+  .case .sub{color:var(--accent);font-size:14px;margin-bottom:14px}
+  .case p{color:var(--muted);margin-bottom:12px}
+  .case p strong{color:var(--text)}
+  .case ul{margin:0 0 12px 20px;color:var(--muted)}
+  .case li{margin-bottom:6px}
+  .case a{color:var(--accent);text-decoration:none}
+  .principle{background:linear-gradient(135deg,#14202b,#12241c);border:1px solid var(--line);border-radius:16px;padding:28px;margin-top:36px}
+  .principle h2{border:none;margin:0 0 12px;padding:0}
+  .principle p{color:var(--muted)}
+  .principle strong{color:var(--text)}
+  footer{margin-top:48px;color:var(--muted);font-size:14px;text-align:center}
+  @media(max-width:560px){h1{font-size:30px}.wrap{padding:36px 18px 56px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">AI AGENT APPLICATION ENGINEER</div>
+    <h1>張濬驛 Dino Chang</h1>
+    <p class="tagline">5 年以上企業系統整合與 .NET 後端經驗，專注<strong>把 AI Agent 導入開發與維運流程</strong>。我設計的流程裡，查證、比對、知識寫回與過時檢查由 Agent 系統執行，人只在關鍵節點做決策——<strong>槓桿在系統，不在工時。</strong></p>
+    <div class="links">
+      <a href="https://www.cake.me/dino-d74c24">Cake 履歷</a>
+      <a href="https://github.com/DinoChang0926">GitHub</a>
+    </div>
+  </header>
+
+  <section class="stats">
+    <div class="stat"><b>300+</b><span>入職至今結案工單（持續累計，約七成主動開立）</span></div>
+    <div class="stat"><b>-77%</b><span>服務送出的 log 總量</span></div>
+    <div class="stat"><b>-32%</b><span>平台啟動時間</span></div>
+  </section>
+
+  <h2>代表案例</h2>
+
+  <article class="case">
+    <h3>把 AI Agent 導入金融平台的開發與維運流程</h3>
+    <div class="sub">MCP Server · Context 工程 · 多代理護欄</div>
+    <p>在金融資訊平台的舊系統中，將 LLM 從開發輔助工具推進為<strong>可稽核、可監控、可維運</strong>的工作流。</p>
+    <ul>
+      <li>自建 Elasticsearch MCP Server，串接企業日誌，讓 Agent 以自然語言查詢與異常調查</li>
+      <li>工單級持久記憶（Master Memory）：調查路徑與架構約束外置化，解決長任務 Context 衰減，可同時推進 3–5 個簡單任務，複雜任務最多 2 個</li>
+      <li>多代理獨立審查（正確性／資安／根因）＋ Tool Hook 護欄＋容器化監控，持續稽核流程退化</li>
+      <li>34 個核心元件套件化並含版本與 SHA256 發布稽核</li>
+    </ul>
+    <p><strong>取捨：</strong>不追求模型炫技，先解決企業真正怕的三件事——失憶、失控、不可稽核。</p>
+  </article>
+
+  <article class="case">
+    <h3>分層知識庫：讓 Agent 知道該去哪裡找</h3>
+    <div class="sub">漸進式揭露 · 證據等級 · 漂移檢查</div>
+    <p>跨 repo 系統知識一直累積，全部載入會撐爆 context；記載過時或錯誤，Agent 會自信地做錯決策。</p>
+    <ul>
+      <li>路由表常駐 context、薄索引按需載入（一句話結論，夠用就停）、詳檔存實測證據與 code 位置</li>
+      <li>知識依問題分工：服務索引（去哪個 repo）、架構索引（怎麼串）、行為索引（現象是否正常）、功能對照（影響面）</li>
+      <li>工作觀察自動寫回：新事實直接寫、事實錯誤修正留痕、改結構先問人；因果陳述標查證／推論／未查</li>
+      <li>腳本產生對照表＋每週漂移檢查，記載與實際檔案系統有差才通知修正</li>
+    </ul>
+    <p><strong>取捨：</strong>檢索做粗篩、判斷交給模型；知識維護有迴圈，才不會越用越不可信。</p>
+  </article>
+
+  <article class="case">
+    <h3>Agent 自動化 QA：用情境與判準讓 Agent 自己判斷對錯</h3>
+    <div class="sub">主流程 × 情境 · 判準 · 每步截圖</div>
+    <p>PC 操作型測試畫面會變、設備座標不同、情境預設常與實際不符，傳統腳本一變就壞；而 Agent 若不知道「什麼叫通過」，只會操作、不會判斷。</p>
+    <ul>
+      <li>一個主流程（測試主題）搭配多個情境（要測的特定功能），組成一個測試流程</li>
+      <li>每個情境寫明判準：例如點擊後應出現特定 log，Agent 點完就去查；按鈕應開啟某功能，實際不符就在報告記錄差異</li>
+      <li>每一步附截圖，人一看就能覆核 Agent 的判定</li>
+      <li>原子操作腳本、座標錄製加速但點選前截圖確認；情境不符時允許試錯，測完自我總結；可自主運行 1–2 小時</li>
+    </ul>
+    <p><strong>取捨：</strong>先把「什麼叫通過」寫成判準，Agent 才能自己下結論；每步截圖讓人能覆核它的結論。</p>
+  </article>
+
+  <section class="principle">
+    <h2>設計原則</h2>
+    <p><strong>每步可驗證、驗證要獨立、事後可沉澱、成本算總帳。</strong>小而固定用詞的資料，文字索引就夠，不必為了流行上向量檢索；檢索做粗篩，精確判斷交給模型；給高階模型彈性，常勝過把步驟寫死給中低階模型。我的專長是讓 Agent 在真實工作裡可靠運作——可稽核、可監控、可維運。</p>
+  </section>
+
+  <footer>張濬驛 Dino Chang · 新北市 · <a href="https://www.cake.me/dino-d74c24" style="color:var(--accent);text-decoration:none">Cake</a> · <a href="https://github.com/DinoChang0926" style="color:var(--accent);text-decoration:none">GitHub</a></footer>
+</div>
+</body>
+</html>
