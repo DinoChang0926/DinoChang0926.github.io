@@ -64,7 +64,7 @@
     <div class="sub">MCP Server · Context 工程 · 多代理護欄</div>
     <p>在金融資訊平台的舊系統中，將 LLM 從開發輔助工具推進為<strong>可稽核、可監控、可維運</strong>的工作流。</p>
     <ul>
-      <li>自建 Elasticsearch MCP Server，串接企業日誌，讓 Agent 以自然語言查詢與異常調查</li>
+      <li>開發並整合 Elasticsearch MCP Server，支援不同團隊的 index，讓 Agent 以自然語言查詢日誌與調查異常，團隊 3–4 人使用</li>
       <li>工單級持久記憶（Master Memory）：調查路徑與架構約束外置化，解決長任務 Context 衰減，可同時推進 3–5 個簡單任務，複雜任務最多 2 個</li>
       <li>多代理獨立審查（正確性／資安／根因）＋ Tool Hook 護欄＋容器化監控，持續稽核流程退化</li>
       <li>34 個核心元件套件化並含版本與 SHA256 發布稽核</li>
@@ -96,6 +96,22 @@
       <li>原子操作腳本、座標錄製加速但點選前截圖確認；情境不符時允許試錯，測完自我總結；可自主運行 1–2 小時</li>
     </ul>
     <p><strong>取捨：</strong>先把「什麼叫通過」寫成判準，Agent 才能自己下結論；每步截圖讓人能覆核它的結論。</p>
+  </article>
+
+  <h2>個人專案</h2>
+
+  <article class="case">
+    <h3>my-assistant：能自己擴充工具的個人 AI 助理</h3>
+    <div class="sub">自行設計對話迴圈 · 本機模型 · 隔離執行 · 人工核准</div>
+    <p>透過 Telegram 對話的自架助理，持續開發中。日常對話由本機的 Qwen3 8B 處理；遇到缺少的功能，可以要它<strong>做一個新工具，經我核准後，下一句話就能用</strong>。</p>
+    <ul>
+      <li>對話迴圈、記憶與上下文管理都自行設計，沒有使用 Agent 框架；模型可抽換，工具以 MCP 串接，工具服務中斷時仍能對話</li>
+      <li>製作工具時，寫程式和出題由兩段互相看不到的 Claude 對話負責，程式在沒有網路的隔離容器裡實際執行，結果由我核准才啟用，也能退回舊版</li>
+      <li>實測 3 種小工具各製作 3 次，9 次都在第一版完成；刻意放入 11 種寫錯的程式，全部被獨立出的題目抓到</li>
+      <li>小模型常填錯工具參數：由程式檢查並要求改正，也不讓它看到過去的錯誤。選項按鈕的測試由 0/8 變成 10/10 成功</li>
+    </ul>
+    <p><strong>取捨：</strong>平常用便宜的本機模型，寫程式才交給較強的模型；模型說「測試過了」不算數，只看實際執行的結果。</p>
+    <p><a href="https://github.com/DinoChang0926/my-assistant">在 GitHub 查看程式碼與實測紀錄</a></p>
   </article>
 
   <section class="principle">
